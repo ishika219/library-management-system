@@ -1,0 +1,22 @@
+name: Library Management System Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          test -f index.html
+          test -f books.html
+          test -f members.html
+          test -f README.md
+          echo "All required files are present."
